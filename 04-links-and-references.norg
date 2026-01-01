@@ -1,0 +1,285 @@
+@document.meta
+title: Links and References in Neorg
+description: Master linking, references, and navigation in Neorg documents
+authors: Neorg Tutorial
+categories: [
+  tutorial
+  links
+  navigation
+]
+created: 2025-01-02
+version: 1.0.0
+@end
+
+* Links and References in Neorg
+  Neorg provides powerful linking capabilities for creating interconnected documents.
+
+** Types of Links
+
+*** File Links
+    Links to other Neorg files in your workspace:
+
+    - {:index:} - Link to index.norg in the current workspace
+    - {:../other-workspace/file:} - Link to file in another workspace
+    - {:/absolute/path/to/file:} - Absolute path link
+    - {:~/relative/to/home:} - Relative to home directory
+
+    With descriptions:
+    - {:index:}[Go to Index]
+    - {:project-notes:}[View Project Notes]
+    - {:meetings/2025-01-02:}[Today's Meeting Notes]
+
+*** Web Links
+    External URLs and web resources:
+
+    - {https://neovim.io} - Plain URL
+    - {https://github.com}[GitHub] - URL with description
+    - {https://example.com/page}[Example Page] - Full URL with description
+    - {mailto:user@example.com}[Send Email] - Email link
+
+*** Heading Links
+    Link to specific headings within documents:
+
+    - {* Introduction} - Link to heading in current file
+    - {** Sub-section} - Link to level 2 heading
+    - {*** Details} - Link to level 3 heading
+
+    Cross-file heading links:
+    - {:other-file:* Main Heading} - Heading in another file
+    - {:other-file:** Sub Heading}[Jump to Section]
+
+*** Anchor Links
+    Create and link to custom anchors:
+
+    #my-anchor
+    This is an anchored section that can be linked to.
+
+    Now link to it:
+    - {#my-anchor} - Link to anchor in current file
+    - {#my-anchor}[Go to My Anchor]
+    - {:other-file:#their-anchor} - Anchor in another file
+
+*** Line Number Links
+    Link to specific line numbers:
+
+    - {:file:42} - Link to line 42 in file.norg
+    - {:file:10-20} - Link to line range 10-20
+    - {:#50} - Link to line 50 in current file
+
+** Advanced Linking
+
+*** Fuzzy Links
+    Neorg can resolve fuzzy/partial links:
+
+    - {: proj} might resolve to {:project-overview:}
+    - {: meet} might resolve to {:meetings/latest:}
+
+*** Wiki-style Links
+    Double bracket wiki-style linking:
+
+    - [[Quick Note]] - Creates/links to quick-note.norg
+    - [[Project/SubProject]] - Nested structure
+    - [[2025/01/02/Daily]] - Date-based structure
+
+*** Link Targets
+    Define custom link targets:
+
+    .target my-custom-target
+    Content that the target points to
+
+    Link to it: {#my-custom-target}
+
+** Cross-References
+
+*** Footnotes
+    Add footnotes[^1] to provide additional information[^2].
+
+    Multiple references to the same footnote[^1] are supported.
+
+    [^1]: This is the first footnote with detailed explanation.
+          It can span multiple lines.
+
+    [^2]: Second footnote with {https://example.com}[reference link]
+
+*** Citations and Bibliography
+    Academic-style citations:
+
+    According to research[@smith2020], this is true.
+    Multiple sources[@jones2019][@doe2021] support this.
+
+    .bibliography
+    [@smith2020]: Smith, J. (2020). "Title of Paper". Journal Name.
+    [@jones2019]: Jones, A. (2019). "Another Paper". Conference Proc.
+    [@doe2021]: Doe, J. (2021). "Recent Findings". Science Journal.
+    .end
+
+*** Internal References
+    Reference other elements within your document:
+
+    See {#important-figure}[Figure 1] for details.
+    As mentioned in {* Previous Section}, this is important.
+    Refer to {#table-1}[Table 1] for data.
+
+    #important-figure
+    : Figure 1
+    :: Diagram showing the process flow
+
+    #table-1
+    : Table 1
+    :: Data comparison results
+
+** Navigation Aids
+
+*** Table of Contents
+    Auto-generated or manual TOC:
+
+    * Table of Contents
+    - {* Introduction}[1. Introduction]
+    - {* Chapter One}[2. Chapter One]
+    -- {** Section 1.1}[2.1 First Section]
+    -- {** Section 1.2}[2.2 Second Section]
+    - {* Chapter Two}[3. Chapter Two]
+    - {* Conclusion}[4. Conclusion]
+
+*** Index
+    Create an index of important terms:
+
+    * Index
+    - {#api-docs}[API Documentation]
+    - {#config}[Configuration]
+    - {#examples}[Examples]
+    - {#faq}[FAQ]
+    - {#glossary}[Glossary]
+
+*** Breadcrumbs
+    Show navigation hierarchy:
+
+    {:home:}[Home] > {:docs:}[Documentation] > {:tutorials:}[Tutorials] > Current Page
+
+** Link Modifiers
+
+*** Link Behaviors
+    Control how links behave:
+
+    - {https://example.com}(tab) - Open in new tab
+    - {:file:}(split) - Open in split window
+    - {:file:}(vsplit) - Open in vertical split
+    - {:file:}(preview) - Preview without opening
+
+*** Link States
+    Visual indicators for link states:
+
+    - {:existing-file:} - Normal link
+    - {:non-existent:} - Broken link (usually shown differently)
+    - {#undefined-anchor} - Undefined anchor
+
+** Workspace Links
+
+*** Switching Workspaces
+    Link between different workspaces:
+
+    - {$notes:index} - Index of notes workspace
+    - {$work:projects/current} - Current project in work workspace
+    - {$personal:journal/2025-01-02} - Daily journal entry
+
+*** Default Workspace Links
+    When in a workspace, links are relative to it:
+
+    Current workspace: todo
+    - {:index:} resolves to /root/todo/index.norg
+    - {:subfolder/file:} resolves to /root/todo/subfolder/file.norg
+
+** Dynamic Links
+
+*** Date-based Links
+    Links that resolve based on date:
+
+    - {$journal:today} - Today's journal entry
+    - {$journal:yesterday} - Yesterday's entry
+    - {$journal:2025/01/02} - Specific date
+
+*** Template Links
+    Links that expand with templates:
+
+    - {$template:meeting} - Meeting template
+    - {$template:project} - Project template
+    - {$template:daily} - Daily note template
+
+** Link Lists and Maps
+
+*** Related Documents
+    *Related Files:*
+    - {:01-basic-syntax:}[Basic Syntax Guide]
+    - {:02-advanced-formatting:}[Advanced Formatting]
+    - {:03-task-management:}[Task Management]
+    - {:05-metadata-and-tags:}[Metadata and Tags]
+
+*** External Resources
+    *Useful Links:*
+    - {https://github.com/nvim-neorg/neorg}[Neorg GitHub]
+    - {https://github.com/nvim-neorg/neorg/wiki}[Neorg Wiki]
+    - {https://neovim.io}[Neovim Official Site]
+
+*** Quick Access
+    *Frequently Used:*
+    - {:inbox:}[📥 Inbox]
+    - {:projects/active:}[🚀 Active Projects]
+    - {:references/quick:}[📚 Quick Reference]
+    - {:templates/new:}[📄 New Template]
+
+** Backlinks
+   Neorg can track backlinks (what links to this document):
+
+   *Documents linking here:*
+   - {:index:} references this file
+   - {:learning-neorg:} mentions this guide
+   - {:documentation-hub:} includes this in resources
+
+** Link Validation
+   Best practices for maintaining links:
+
+*** Checking Broken Links
+    - Regular validation of internal links
+    - External URL checking
+    - Anchor existence verification
+
+*** Link Refactoring
+    When renaming or moving files:
+    - Update all references
+    - Maintain redirects if needed
+    - Document moved locations
+
+** Keyboard Shortcuts
+   Common link-related shortcuts (may vary by config):
+
+   - `gd` - Go to definition (follow link)
+   - `<C-]>` - Jump to link target
+   - `<C-o>` - Go back to previous location
+   - `<C-i>` - Go forward in jump list
+   - `<leader>nl` - List all links in file
+   - `<leader>nb` - Show backlinks
+
+** Tips and Tricks
+
+*** Link Organization
+    - Use consistent naming conventions
+    - Create link indexes for large projects
+    - Group related links together
+    - Use descriptive link text
+
+*** Performance
+    - Prefer relative links over absolute
+    - Use workspace links for portability
+    - Cache frequently accessed documents
+    - Minimize external URL checks
+
+*** Documentation
+    - Document your linking structure
+    - Create a site map or navigation guide
+    - Maintain a glossary of common links
+    - Use templates for consistent linking
+
+** Summary
+   Mastering Neorg's linking system enables you to create richly
+   interconnected knowledge bases. Use various link types strategically
+   to build navigable, well-organized document structures.

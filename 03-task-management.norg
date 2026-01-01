@@ -1,0 +1,263 @@
+@document.meta
+title: Task Management and GTD with Neorg
+description: Using Neorg for Getting Things Done and project management
+authors: Neorg Tutorial
+categories: [
+  gtd
+  productivity
+  task-management
+]
+created: 2025-01-02
+version: 1.0.0
+@end
+
+* Task Management and GTD with Neorg
+  Neorg is excellent for implementing Getting Things Done (GTD) methodology
+  and managing tasks efficiently.
+
+** Task States Explained
+   Each task state has a specific meaning and use case:
+
+*** Basic States
+    - ( ) *Undone/Pending* - Task not yet started
+    - (x) *Done/Completed* - Task successfully completed
+    - (-) *In Progress* - Currently working on this task
+
+*** Extended States
+    - (!) *Urgent* - High priority, needs immediate attention
+    - (?) *Uncertain* - Needs clarification or more information
+    - (=) *On Hold* - Paused, waiting for something
+    - (_) *Cancelled* - No longer needed, won't be done
+    - (+) *Recurring* - Repeats regularly
+    - (*) *Important* - High importance but not urgent
+
+** GTD Implementation
+
+*** Inbox - Capture Everything
+    Quick capture area for new tasks and ideas:
+
+    - ( ) Call dentist for appointment
+    - ( ) Review Q4 budget proposal
+    - ( ) Fix broken link on website
+    - ( ) Research new project management tools
+    - ( ) Reply to John's email about meeting
+    - ( ) Buy groceries
+    - ( ) Prepare presentation for Monday
+
+*** Projects
+    *Project:* Website Redesign
+    - (-) Website Redesign Project
+    -- (x) Initial requirements gathering
+    -- (x) Create wireframes
+    -- (-) Design mockups
+    --- (x) Homepage design
+    --- (-) Product page design
+    --- ( ) Contact page design
+    -- ( ) Frontend development
+    --- ( ) Setup development environment
+    --- ( ) Implement responsive layout
+    --- ( ) Add animations
+    -- ( ) Backend integration
+    -- ( ) Testing and QA
+    -- ( ) Deployment
+
+    *Project:* Book Writing
+    - ( ) Write Technical Blog Book
+    -- (x) Outline chapters
+    -- (-) Chapter 1: Introduction
+    --- (x) First draft
+    --- (-) Revisions
+    --- ( ) Final edit
+    -- ( ) Chapter 2: Setup and Configuration
+    -- ( ) Chapter 3: Advanced Techniques
+    -- ( ) Chapter 4: Best Practices
+    -- ( ) Submit to publisher
+
+*** Contexts (GTD)
+    Tasks organized by context where they can be done:
+
+**** @Office
+     - ( ) Review team performance reports #work
+     - ( ) Schedule 1-on-1 meetings #management
+     - (!) Submit expense report #urgent #deadline:2025-01-05
+
+**** @Home
+     - ( ) Fix leaky faucet #maintenance
+     - ( ) Organize garage #weekend
+     - (+) Water plants #recurring #every:3days
+
+**** @Computer
+     - ( ) Backup important files #tech
+     - ( ) Update software licenses #admin
+     - ( ) Research vacation destinations #personal
+
+**** @Errands
+     - ( ) Pick up dry cleaning #personal
+     - ( ) Buy office supplies #work
+     - ( ) Return library books #deadline:2025-01-07
+
+*** Next Actions
+    Immediate actionable tasks from each project:
+
+    - (!) Call client about contract changes @phone #urgent
+    - (-) Write test cases for new feature @computer #dev
+    - ( ) Buy printer paper @errands #office
+    - ( ) Review pull requests @computer #code-review
+
+*** Waiting For
+    Tasks delegated or waiting on others:
+
+    - (=) Approval from manager for budget #waiting-since:2025-01-01
+    - (=) Response from vendor about pricing #followup:2025-01-05
+    - (=) Team member to complete API documentation #delegated-to:Alice
+
+*** Someday/Maybe
+    Ideas and tasks for future consideration:
+
+    - (?) Learn a new programming language #learning
+    - (?) Start a podcast #creative
+    - (?) Take photography course #hobby
+    - (?) Renovate basement #home
+
+** Daily/Weekly Reviews
+
+*** Daily Review Template
+    Date: 2025-01-02
+
+    *Morning Planning:*
+    - (x) Review calendar for today
+    - (x) Check email and messages
+    - (x) Identify top 3 priorities
+
+    *Today's Focus:* (MIT - Most Important Tasks)
+    ~ (!) Complete presentation slides
+    ~ (-) Review code changes
+    ~ ( ) Call team meeting
+
+    *Time Blocks:*
+    | 09:00-10:00 | Deep work on presentation |
+    | 10:00-10:30 | Email and communications |
+    | 10:30-12:00 | Code review session |
+    | 13:00-14:00 | Team meeting |
+    | 14:00-16:00 | Project work |
+    | 16:00-17:00 | Planning tomorrow |
+
+    *Evening Review:*
+    - ( ) Update task completions
+    - ( ) Note any blockers
+    - ( ) Plan tomorrow's priorities
+
+*** Weekly Review
+    Week of: 2025-01-01 to 2025-01-07
+
+    - ( ) Process Inbox to zero
+    - ( ) Review all projects
+    - ( ) Update Next Actions list
+    - ( ) Check Waiting For items
+    - ( ) Review Someday/Maybe list
+    - ( ) Plan next week's priorities
+
+** Priority Matrix
+   Using Eisenhower Matrix for prioritization:
+
+*** Urgent & Important (Do First)
+    - (!) Fix production bug #critical
+    - (!) Submit tax documents #deadline:today
+    - (!) Respond to client emergency #urgent
+
+*** Not Urgent & Important (Schedule)
+    - (*) Strategic planning session #Q1-goal
+    - (*) Learn new framework #career
+    - (*) Exercise routine #health
+
+*** Urgent & Not Important (Delegate)
+    - ( ) Routine status reports #delegate:assistant
+    - ( ) Answer non-critical emails #batch
+    - ( ) Attend optional meetings #decline-most
+
+*** Not Urgent & Not Important (Eliminate)
+    - (_) Browse social media #timewaster
+    - (_) Reorganize desk again #procrastination
+    - (_) Attend redundant meetings #skip
+
+** Time Tracking
+   Track time spent on tasks:
+
+   - (x) Project A planning [2h 30m] #billable
+   - (x) Code review [45m] #dev
+   - (-) Documentation writing [1h 15m ongoing] #docs
+   - ( ) Team meeting [est: 1h] #meetings
+
+** Habits and Recurring Tasks
+   Daily/Weekly/Monthly recurring items:
+
+*** Daily Habits
+    - (+) Morning meditation [10m] #daily #health
+    - (+) Review inbox #daily #gtd
+    - (+) Update task list #daily #planning
+    - (+) Exercise [30m] #daily #fitness
+
+*** Weekly Tasks
+    - (+) Weekly review #weekly:friday #gtd
+    - (+) Team sync meeting #weekly:monday #work
+    - (+) Meal prep #weekly:sunday #personal
+
+*** Monthly Tasks
+    - (+) Budget review #monthly:1st #finance
+    - (+) Backup important data #monthly:15th #tech
+    - (+) Performance reviews #monthly:last-friday #management
+
+** Templates
+
+*** Meeting Notes Template
+    *Meeting:* [Meeting Name]
+    *Date:* [Date]
+    *Attendees:* [List]
+
+    *Agenda:*
+    - ( ) Topic 1
+    - ( ) Topic 2
+    - ( ) Topic 3
+
+    *Discussion Notes:*
+    [Notes here]
+
+    *Action Items:*
+    - ( ) Action 1 @responsible-person #due:date
+    - ( ) Action 2 @responsible-person #due:date
+
+    *Next Steps:*
+    - ( ) Schedule follow-up
+    - ( ) Share notes with team
+
+*** Project Template
+    *Project Name:* [Name]
+    *Start Date:* [Date]
+    *Due Date:* [Date]
+    *Status:* [Not Started/In Progress/Complete]
+
+    *Objectives:*
+    - Goal 1
+    - Goal 2
+
+    *Milestones:*
+    - ( ) Milestone 1 #due:date
+    - ( ) Milestone 2 #due:date
+
+    *Tasks:*
+    - ( ) Task group 1
+    -- ( ) Subtask 1.1
+    -- ( ) Subtask 1.2
+
+    *Resources:*
+    - Link to documentation
+    - Team members involved
+
+    *Risks:*
+    - Risk 1 and mitigation
+    - Risk 2 and mitigation
+
+** Summary
+   Neorg's task management features make it ideal for GTD and project management.
+   Use task states, contexts, tags, and organization to stay productive and organized.
+   Regular reviews and templates help maintain the system efficiently.

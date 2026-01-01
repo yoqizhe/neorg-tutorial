@@ -1,0 +1,439 @@
+@document.meta
+title: Metadata, Tags, and Document Organization
+description: Using metadata and tags for powerful document organization
+authors: Neorg Tutorial
+categories: [
+  tutorial
+  metadata
+  organization
+  tags
+]
+created: 2025-01-02
+updated: 2025-01-02
+version: 1.0.0
+tags: [
+  neorg
+  documentation
+  meta
+]
+language: en
+keywords: metadata, tags, organization, neorg, documentation
+@end
+
+* Metadata, Tags, and Document Organization
+
+** Document Metadata
+
+*** Basic Metadata Fields
+    Every Neorg document can have a metadata section:
+
+    @document.meta
+    title: Document Title          % Required
+    description: Brief description  % Recommended
+    authors: Author Name           % Can be string or array
+    categories: [                 % Array of categories
+      category1
+      category2
+    ]
+    created: 2025-01-02           % ISO date format
+    updated: 2025-01-02           % Last modification
+    version: 1.0.0                % Version tracking
+    @end
+
+*** Extended Metadata Fields
+    Additional fields for comprehensive documentation:
+
+    @document.meta
+    title: Complete Example
+    description: All possible metadata fields
+    authors: [
+      John Doe
+      Jane Smith
+      Team Alpha
+    ]
+    categories: [docs, tutorial]
+    created: 2025-01-02
+    updated: 2025-01-02
+    version: 2.1.0
+    tags: [important, reference, guide]
+    keywords: neorg, metadata, tutorial, documentation
+    language: en
+    license: MIT
+    status: draft                 % draft, review, published, archived
+    priority: high                % low, medium, high, critical
+    due: 2025-02-01
+    assignee: John Doe
+    reviewer: Jane Smith
+    department: Engineering
+    project: Documentation Improvement
+    client: Internal
+    type: technical              % technical, business, personal
+    confidential: false
+    custom_field: any value       % Custom fields allowed
+    @end
+
+*** Structured Metadata
+    Complex metadata structures:
+
+    @document.meta
+    title: Project Documentation
+    description: Main project docs
+
+    % Author information with details
+    authors: [{
+      name: John Doe
+      email: john@example.com
+      role: Lead Developer
+    }, {
+      name: Jane Smith
+      email: jane@example.com
+      role: Technical Writer
+    }]
+
+    % Versioning with changelog
+    version: {
+      number: 2.1.0
+      date: 2025-01-02
+      changes: [
+        Added new examples
+        Fixed formatting issues
+        Updated references
+      ]
+    }
+
+    % Related documents
+    related: [
+      {:project-overview:}
+      {:technical-specs:}
+      {:user-guide:}
+    ]
+
+    % Dependencies
+    dependencies: [
+      neorg 8.0.0
+      neovim 0.9+
+    ]
+    @end
+
+** Tagging System
+
+*** Inline Tags
+    Add tags directly in your content:
+
+    - Task item #urgent #bug #frontend
+    - Another task #feature #backend #database
+    - Meeting note #team #planning #Q1-2025
+
+    Paragraphs can also be tagged #important #reference
+
+    * Heading with Tags #section #documentation
+      Content under tagged heading
+
+*** Tag Hierarchies
+    Organize tags in hierarchies:
+
+    #project/frontend/react
+    #project/backend/api
+    #project/database/postgresql
+
+    #priority/high
+    #priority/medium
+    #priority/low
+
+    #status/todo
+    #status/in-progress
+    #status/done
+    #status/blocked
+
+*** Tag Blocks
+    Apply tags to entire blocks:
+
+    #important {
+    This entire block is tagged as important.
+    Everything within these braces shares the tag.
+
+    - List items included
+    - All content tagged
+    }
+
+    #code-example #python {
+    @code python
+    def example():
+        return "This code block is tagged"
+    @end
+    }
+
+*** Tag Collections
+    Group related tags:
+
+    .tags
+    #development: Related to development work
+    #documentation: Documentation tasks
+    #testing: Testing and QA
+    #deployment: Deployment and DevOps
+    #meeting: Meeting notes and agendas
+    .end
+
+** Categories vs Tags
+
+*** Categories (Metadata)
+    High-level document classification:
+
+    @document.meta
+    categories: [
+      knowledge-base      % Document type
+      technical           % Content type
+      public              % Access level
+    ]
+    @end
+
+    Categories are typically:
+    - Fewer in number
+    - More stable
+    - Hierarchical
+    - Used for major classification
+
+*** Tags (Inline)
+    Flexible, granular labeling:
+
+    #bug #fixed #v2.1.0 #user-reported #high-priority
+
+    Tags are typically:
+    - More numerous
+    - Dynamic and flexible
+    - Flat or loosely hierarchical
+    - Used for specific labeling
+
+** Organization Strategies
+
+*** Project-Based Organization
+    Structure by projects:
+
+    /root/notes/
+    ├── projects/
+    │   ├── project-a/
+    │   │   ├── index.norg          % Project overview
+    │   │   ├── requirements.norg    % Tagged #requirements
+    │   │   ├── design.norg          % Tagged #design
+    │   │   └── tasks.norg           % Tagged #tasks
+    │   └── project-b/
+    │       └── ...
+
+*** Topic-Based Organization
+    Structure by topics:
+
+    /root/notes/
+    ├── topics/
+    │   ├── programming/
+    │   │   ├── languages/
+    │   │   ├── frameworks/
+    │   │   └── patterns/
+    │   ├── management/
+    │   │   ├── agile/
+    │   │   ├── leadership/
+    │   │   └── planning/
+    │   └── personal/
+    │       ├── learning/
+    │       ├── health/
+    │       └── finance/
+
+*** Date-Based Organization
+    Structure by dates:
+
+    /root/notes/
+    ├── journal/
+    │   ├── 2025/
+    │   │   ├── 01/
+    │   │   │   ├── 01.norg    % Tagged #daily #journal
+    │   │   │   ├── 02.norg    % Today's entry
+    │   │   │   └── ...
+    │   │   └── 02/
+    │   └── 2024/
+
+*** Hybrid Organization
+    Combine multiple strategies:
+
+    /root/notes/
+    ├── inbox/              % Unprocessed items #inbox
+    ├── projects/           % Active projects #active
+    ├── areas/              % Life areas #area
+    ├── resources/          % Reference materials #reference
+    ├── archives/           % Completed/old #archived
+    └── journal/            % Daily notes #daily
+
+** Metadata Queries
+
+*** Finding Documents by Metadata
+    Conceptual queries (implementation varies):
+
+    % Find all documents by author
+    @query author:"John Doe"
+
+    % Find documents in category
+    @query category:technical
+
+    % Find by date range
+    @query created:2025-01-01..2025-01-31
+
+    % Complex queries
+    @query status:draft AND priority:high
+
+*** Tag Queries
+    Search by tags:
+
+    % Find all items with specific tag
+    @search #urgent
+
+    % Multiple tags (AND)
+    @search #bug #frontend
+
+    % Tag hierarchy
+    @search #project/*
+
+    % Exclude tags
+    @search #task -#completed
+
+** Templates with Metadata
+
+*** Document Template
+    @document.meta
+    title: [TITLE]
+    description: [DESCRIPTION]
+    authors: [YOUR NAME]
+    categories: []
+    created: [DATE]
+    updated: [DATE]
+    version: 0.1.0
+    tags: []
+    status: draft
+    @end
+
+    * [TITLE]
+
+    ** Summary
+       [Brief summary]
+
+    ** Content
+       [Main content]
+
+    ** References
+       [Links and references]
+
+*** Meeting Template
+    @document.meta
+    title: Meeting - [TOPIC]
+    description: Meeting notes for [TOPIC]
+    authors: [ATTENDEES]
+    categories: [meeting]
+    created: [DATE]
+    tags: [#meeting #[TEAM]]
+    type: meeting
+    attendees: []
+    location: [LOCATION/ONLINE]
+    @end
+
+    * Meeting: [TOPIC]
+
+    ** Attendees
+       - [ ] Person 1
+       - [ ] Person 2
+
+    ** Agenda
+       - Topic 1 #discuss
+       - Topic 2 #decide
+
+    ** Notes
+       [Meeting notes]
+
+    ** Action Items
+       - ( ) Action 1 @person #due:date
+       - ( ) Action 2 @person #due:date
+
+** Advanced Organization
+
+*** Metadata Inheritance
+    Child documents can inherit parent metadata:
+
+    % Parent document
+    @document.meta
+    title: Parent Document
+    project: Main Project
+    team: Alpha Team
+    @end
+
+    % Child document
+    @document.meta
+    title: Child Document
+    inherits: parent.norg    % Inherits project and team
+    additional: specific value
+    @end
+
+*** Dynamic Metadata
+    Metadata that updates automatically:
+
+    @document.meta
+    title: Dynamic Document
+    created: 2025-01-02
+    updated: @auto           % Updates on save
+    word_count: @auto        % Calculates word count
+    last_editor: @auto       % Track last editor
+    revision: @auto          % Increment on changes
+    @end
+
+*** Metadata Validation
+    Ensure metadata consistency:
+
+    @document.meta
+    title: !required         % Must have title
+    description: !required
+    status: !enum[draft, review, published]
+    priority: !enum[low, medium, high]
+    version: !pattern[^\d+\.\d+\.\d+$]  % Semantic versioning
+    @end
+
+** Workspace Metadata
+   Configure workspace-level metadata:
+
+   % In .neorg.workspace.meta
+   @workspace.meta
+   name: Documentation Workspace
+   path: /root/notes/docs
+   default_author: Your Name
+   default_category: documentation
+   default_tags: [workspace:docs]
+   template: default-doc-template.norg
+   index: index.norg
+   @end
+
+** Tag and Metadata Best Practices
+
+*** Naming Conventions
+    - Use lowercase for tags: #urgent not #Urgent
+    - Use hyphens for multi-word: #code-review
+    - Be consistent: #in-progress not #inprogress
+    - Use hierarchies: #project/web/frontend
+
+*** Metadata Standards
+    - Always include title and description
+    - Use ISO dates: 2025-01-02
+    - Version using semver: 1.2.3
+    - Keep categories broad, tags specific
+
+*** Organization Tips
+    - Limit top-level categories (5-7 max)
+    - Review and prune unused tags regularly
+    - Document your tagging system
+    - Use templates for consistency
+    - Create tag glossary/legend
+
+*** Performance
+    - Don't over-tag (5-10 tags per document)
+    - Use categories for major classification
+    - Index frequently searched metadata
+    - Archive old documents
+
+** Summary
+   Metadata and tags provide powerful organization capabilities in Neorg.
+   Use metadata for document-level information and tags for flexible
+   content labeling. Combine both with good organizational strategies
+   to create an efficient knowledge management system.

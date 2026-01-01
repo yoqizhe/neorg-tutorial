@@ -1,0 +1,146 @@
+@document.meta
+title: Definition List Examples
+description: Practical examples of definition syntax
+created: 2025-01-02
+@end
+
+* Definition List Examples
+
+** Programming Terms
+   : Variable
+   :: A storage location in memory with a name and value
+   :: Can change during program execution
+
+   : Function
+   :: A reusable block of code that performs a specific task
+   :: Takes inputs (parameters) and may return outputs
+   ::: Pure Function
+   :::: Always returns same output for same input
+   :::: Has no side effects
+   ::: Impure Function
+   :::: May have side effects
+   :::: Output can vary even with same input
+
+   : Array
+   :: An ordered collection of elements
+   :: Elements accessed by index (0-based or 1-based)
+   ::: Static Array
+   :::: Fixed size determined at compile time
+   ::: Dynamic Array
+   :::: Can grow or shrink during runtime
+   :::: Examples: JavaScript arrays, Python lists
+
+** Cooking Recipe Terms
+   : Sauté
+   :: To cook quickly in a small amount of fat over high heat
+   :: Food is moved frequently to prevent burning
+
+   : Blanch
+   :: To briefly boil food then plunge into ice water
+   :: Purpose: soften, partially cook, or remove skin
+   ::: Blanching Time
+   :::: Vegetables: 1-5 minutes
+   :::: Nuts: 1-2 minutes
+   :::: Tomatoes (for peeling): 30-60 seconds
+
+   : Mise en place
+   :: French: "everything in its place"
+   :: Preparing and organizing ingredients before cooking
+
+** Configuration Options (Technical Documentation)
+   : timeout
+   :: Maximum time to wait for a response
+   :: Type: integer
+   :: Default: 30 seconds
+   ::: timeout.connection
+   :::: Time to establish connection
+   :::: Default: 10 seconds
+   ::: timeout.read
+   :::: Time to wait for data
+   :::: Default: 30 seconds
+
+   : debug
+   :: Enable detailed logging
+   :: Type: boolean
+   :: Default: false
+   ::: debug.level
+   :::: Verbosity of debug output
+   :::: Options: "info", "warning", "error", "verbose"
+
+** Nested Example - Computer Components
+   : Computer
+   :: Electronic device for processing data
+   ::: CPU (Central Processing Unit)
+   :::: The brain of the computer
+   ::::: Cores
+   :::::: Individual processing units
+   :::::: Modern CPUs have 2-64+ cores
+   ::::: Cache
+   :::::: L1 Cache: Fastest, smallest (32-64KB)
+   :::::: L2 Cache: Medium speed (256KB-1MB)
+   :::::: L3 Cache: Slower, larger (8-32MB)
+   ::: RAM (Random Access Memory)
+   :::: Temporary storage for active programs
+   ::::: DDR4
+   :::::: Common in 2014-2023 systems
+   ::::: DDR5
+   :::::: Newer, faster, more expensive
+   ::: Storage
+   :::: Permanent data storage
+   ::::: HDD (Hard Disk Drive)
+   :::::: Mechanical, cheaper per GB
+   :::::: Slower read/write speeds
+   ::::: SSD (Solid State Drive)
+   :::::: No moving parts, faster
+   :::::: More expensive per GB
+
+** FAQ Format
+   : What is Neorg?
+   :: A powerful organizational tool for Neovim
+   :: Combines features of Markdown and Org-mode
+
+   : How do I install Neorg?
+   :: Use a Neovim plugin manager
+   ::: With lazy.nvim
+   :::: Add to plugins configuration
+   :::: Run :Lazy sync
+   ::: With packer.nvim
+   :::: Add to packer config
+   :::: Run :PackerSync
+
+   : Can I export Neorg files?
+   :: Yes, multiple export formats supported
+   ::: Supported formats
+   :::: Markdown (.md)
+   :::: HTML (.html)
+   :::: LaTeX (.tex)
+   :::: PDF (via LaTeX)
+
+** Troubleshooting Guide Format
+   : Error: "Module not found"
+   :: The required module is not installed
+   ::: Solution 1
+   :::: Run :TSInstall norg
+   ::: Solution 2
+   :::: Check if Treesitter is installed
+   :::: Verify Neorg plugin is loaded
+
+   : Error: "Link not working"
+   :: The link target doesn't exist or path is wrong
+   ::: Check file exists
+   :::: Use :!ls to verify file location
+   ::: Check workspace config
+   :::: Ensure correct workspace is active
+   :::: Verify workspace root path
+
+** Summary
+   Definition lists are perfect for:
+   - Glossaries and terminology
+   - FAQs
+   - Configuration documentation
+   - Troubleshooting guides
+   - Any content with term-explanation structure
+
+   The nesting capability (:::, ::::) allows you to create
+   detailed hierarchical explanations, making complex topics
+   easier to understand!

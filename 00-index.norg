@@ -1,0 +1,243 @@
+@document.meta
+title: Neorg Learning Hub
+description: Your comprehensive guide to mastering Neorg
+authors: Neorg Tutorial
+categories: [
+  tutorial
+  index
+  guide
+]
+created: 2025-01-02
+version: 1.0.0
+@end
+
+* Welcome to Neorg Learning Hub!
+  This collection of example files will teach you everything you need to know
+  about Neorg - from basic syntax to advanced organizational techniques.
+
+** What is Neorg?
+   Neorg is a powerful organizational tool and markup language designed for Neovim.
+   It combines the best features of Markdown, Org-mode, and other markup languages
+   while adding unique capabilities for task management, note-taking, and knowledge management.
+
+** Learning Path
+   Follow these guides in order for the best learning experience:
+
+*** 📚 Foundation
+    ~ {:01-basic-syntax:}[Basic Syntax Guide]
+      Learn fundamental Neorg markup: headings, formatting, lists, quotes, and code blocks
+
+    ~ {:02-advanced-formatting:}[Advanced Formatting]
+      Master complex formatting: nested styles, advanced quotes, tables, and modifiers
+
+*** 🎯 Productivity
+    ~ {:03-task-management:}[Task Management & GTD]
+      Implement Getting Things Done methodology using Neorg's task system
+
+    ~ {:04-links-and-references:}[Links and References]
+      Create interconnected documents with powerful linking capabilities
+
+    ~ {:05-metadata-and-tags:}[Metadata and Tags]
+      Organize your knowledge base with metadata and tagging systems
+
+** Quick Reference
+
+*** Essential Keybindings
+    *Navigation:*
+    - `<leader>nn` - Open Neorg index
+    - `<CR>` (Enter) - Follow link under cursor
+    - `<M-CR>` (Alt+Enter) - Follow link in vertical split
+    - `<C-Space>` - Toggle task state
+
+    *Task Management:*
+    - `<C-Space>` - Cycle task state
+    - `<leader>tu` - Mark task undone
+    - `<leader>tp` - Mark task pending
+    - `<leader>td` - Mark task done
+    - `<leader>th` - Mark task on hold
+
+    *Organization:*
+    - `<leader>nn` - Go to notes workspace
+    - `<leader>nw` - Go to work workspace
+    - `<leader>np` - Go to personal workspace
+
+    *Custom Link Navigation (Optional):*
+    To add Tab/Shift-Tab for link navigation, add to your config:
+    @code lua
+    -- In your ftplugin/norg.lua or init.lua
+    vim.api.nvim_create_autocmd("Filetype", {
+        pattern = "norg",
+        callback = function()
+            vim.keymap.set("n", "<Tab>", "<Plug>(neorg.treesitter.next.link)", { buffer = true })
+            vim.keymap.set("n", "<S-Tab>", "<Plug>(neorg.treesitter.previous.link)", { buffer = true })
+        end,
+    })
+    @end
+
+*** Common Task States
+    - ( ) Undone/Todo
+    - (x) Done/Completed
+    - (-) In Progress
+    - (!) Urgent
+    - (?) Uncertain
+    - (=) On Hold
+    - (_) Cancelled
+    - (+) Recurring
+    - (*) Important
+
+*** Text Formatting Quick Guide
+    - *Bold* with `*asterisks*`
+    - /Italic/ with `/slashes/`
+    - _Underline_ with `_underscores_`
+    - -Strikethrough- with `-hyphens-`
+    - `Code` with `` `backticks` ``
+    - ^Superscript^ with `^carets^`
+    - ,Subscript, with `,commas,`
+
+** Key Neorg Concepts
+
+*** Workspaces
+    Workspaces are separate collections of Neorg files:
+    - Each workspace has its own root directory
+    - Links are relative to workspace root
+    - Switch between workspaces easily
+
+*** Metadata
+    Every document can have structured metadata:
+    - Title, description, authors
+    - Categories and tags
+    - Creation and update dates
+    - Custom fields for your needs
+
+*** Task Management
+    Built-in GTD (Getting Things Done) support:
+    - Multiple task states
+    - Task hierarchies
+    - Context tags (@office, @home, @computer)
+    - Time tracking
+
+*** Linking System
+    Powerful linking capabilities:
+    - File links {:filename:}
+    - Heading links {* Heading Name}
+    - Anchor links {#anchor}
+    - Web links {https://example.com}
+    - Cross-workspace links {$workspace:file}
+
+** What Can You Use Neorg For?
+
+*** 📝 Note-Taking
+    - Meeting notes with automatic formatting
+    - Lecture notes with embedded diagrams
+    - Research notes with citations
+    - Quick capture for ideas
+
+*** 📋 Task Management
+    - Personal todo lists
+    - Project management
+    - Team task tracking
+    - GTD implementation
+
+*** 📚 Knowledge Base
+    - Personal wiki
+    - Documentation
+    - Reference materials
+    - Learning journals
+
+*** 💼 Professional Use
+    - Technical documentation
+    - Project planning
+    - Meeting agendas and minutes
+    - Process documentation
+
+*** 🎓 Academic Use
+    - Research papers
+    - Thesis writing
+    - Bibliography management
+    - Study notes
+
+*** 🎨 Creative Use
+    - Story outlines
+    - World building
+    - Character development
+    - Blog post drafts
+
+** Tips for Learning Neorg
+
+*** Start Simple
+    ~ Begin with basic syntax
+    ~ Practice daily note-taking
+    ~ Gradually add advanced features
+    ~ Don't try to learn everything at once
+
+*** Build Your System
+    ~ Create consistent workspace structure
+    ~ Develop naming conventions
+    ~ Establish tagging standards
+    ~ Use templates for common documents
+
+*** Practice Regularly
+    ~ Take daily notes in Neorg
+    ~ Convert existing documents
+    ~ Experiment with features
+    ~ Review and refine your workflow
+
+*** Explore Features
+    ~ Try different task states
+    ~ Experiment with linking
+    ~ Use metadata effectively
+    ~ Customize your setup
+
+** Next Steps
+
+   - ( ) Read through {:01-basic-syntax:}[Basic Syntax Guide]
+   - ( ) Practice basic formatting in a test file
+   - ( ) Set up your first workspace
+   - ( ) Create your first task list
+   - ( ) Explore linking between files
+   - ( ) Customize your Neorg configuration
+   - ( ) Join the Neorg community
+
+** Resources
+
+*** Official Resources
+    - {https://github.com/nvim-neorg/neorg}[Neorg GitHub Repository]
+    - {https://github.com/nvim-neorg/neorg/wiki}[Neorg Wiki]
+    - {https://github.com/nvim-neorg/neorg/discussions}[Community Discussions]
+
+*** Community
+    - Discord: Neorg Community Server
+    - Reddit: r/neorg
+    - Matrix: #neorg:matrix.org
+
+*** Related Tools
+    - {https://neovim.io}[Neovim]
+    - {https://github.com/nvim-telescope/telescope.nvim}[Telescope]
+    - {https://github.com/nvim-treesitter/nvim-treesitter}[Treesitter]
+
+** Troubleshooting
+
+*** Common Issues
+    : Links not working
+    :: Ensure file exists and path is correct
+    :: Check workspace configuration
+
+    : Task states not cycling
+    :: Verify keybinding is set
+    :: Check if cursor is on task marker
+
+    : Syntax not highlighting
+    :: Ensure Treesitter parser is installed
+    :: Run `:TSInstall norg`
+
+    : Metadata not parsing
+    :: Check format and indentation
+    :: Ensure @document.meta and @end tags present
+
+** Summary
+   Neorg is a powerful tool that can transform how you organize information.
+   This example collection provides everything you need to get started and
+   become proficient. Take your time, practice regularly, and soon you'll
+   be managing all your notes and tasks efficiently with Neorg!
+
+   Happy learning! 🚀

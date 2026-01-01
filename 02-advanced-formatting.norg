@@ -1,0 +1,240 @@
+@document.meta
+title: Advanced Neorg Formatting
+description: Advanced formatting features and techniques
+authors: Neorg Tutorial
+categories: [
+  tutorial
+  advanced
+  formatting
+]
+created: 2025-01-02
+version: 1.0.0
+@end
+
+* Advanced Neorg Formatting
+
+** Nested Formatting
+   You can combine multiple formatting styles:
+
+   - */Bold and italic/* text
+   - _/Underlined and italic/_ text
+   - -*Bold strikethrough*- text
+   - `*Bold code*` doesn't work (code takes precedence)
+   - ^*/Bold italic superscript/*^ text
+
+** Complex Lists
+
+*** Task Lists with States
+    Different task states for project management:
+
+    - ( ) Undone task - empty parentheses
+    - (x) Completed task - lowercase x
+    - (-) Task in progress - hyphen
+    - (!) Urgent/Important task - exclamation
+    - (?) Uncertain task - question mark
+    - (=) Task on hold - equals sign
+    - (_) Cancelled task - underscore
+    - (+) Recurring task - plus sign
+    - (*) Important task - asterisk
+
+*** Nested Task Lists
+    - (-) Main project
+    -- (x) Setup environment
+    --- (x) Install dependencies
+    --- (x) Configure settings
+    -- (-) Development
+    --- (x) Create base structure
+    --- ( ) Implement features
+    ---- ( ) Feature A
+    ---- (-) Feature B
+    ---- ( ) Feature C
+    --- ( ) Write tests
+    -- ( ) Deployment
+    --- ( ) Setup CI/CD
+    --- ( ) Deploy to production
+
+** Advanced Code Blocks
+
+*** Code with Line Numbers
+    @code python
+    #line-numbers
+    def fibonacci(n):
+        if n <= 1:
+            return n
+        else:
+            return fibonacci(n-1) + fibonacci(n-2)
+
+    # Example usage
+    for i in range(10):
+        print(f"fib({i}) = {fibonacci(i)}")
+    @end
+
+*** Code with Highlights
+    @code rust
+    // This is a Rust example
+    fn main() {
+        let message = "Hello, Neorg!"; // Important line
+        println!("{}", message);
+
+        // Pattern matching example
+        let number = 7;
+        match number {
+            1 => println!("One"),
+            2..=5 => println!("Between 2 and 5"),
+            _ => println!("Something else"), // Default case
+        }
+    }
+    @end
+
+** Advanced Quotes and Blocks
+
+*** Nested Block Quotes
+    > This is a conversation
+    >> Person A says something
+    >>> Person B responds
+    >>>> Person C joins in
+    >>> Back to Person B
+    >> Person A continues
+    > Narrator concludes
+
+*** Definition Lists with Examples
+    : Variables
+    :: Storage locations in memory
+    ::: Example in Python
+    @code python
+    x = 10  # Integer variable
+    name = "John"  # String variable
+    @end
+
+    : Functions
+    :: Reusable blocks of code
+    ::: Example in JavaScript
+    @code javascript
+    function greet(name) {
+        return `Hello, ${name}!`;
+    }
+    @end
+
+** Anchors and Targets
+   You can create anchors for internal navigation:
+
+   #important-section
+
+*** Important Section
+    This section can be linked to from elsewhere using the anchor above.
+
+    You can reference it like this: {#important-section}
+
+** Advanced Tables
+
+*** Table with Alignment
+    @table
+    | Left Aligned | Center Aligned | Right Aligned |
+    |:------------|:-------------:|-------------:|
+    | Data 1      | Data 2        | Data 3       |
+    | Longer text | Short         | 123.45       |
+    | Item        | X             | 999.99       |
+    @end
+
+*** Table with Formatting
+    @table
+    | Feature | Status | Notes |
+    |---------|--------|-------|
+    | *Bold*  | (x) Done | /Italic notes/ |
+    | `Code`  | (-) WIP  | _Underlined_ |
+    | Normal  | ( ) Todo | -Strikethrough- |
+    @end
+
+** Detached Modifiers
+   Special syntax for document-wide effects:
+
+   * TODO Research Items #todo #research
+     These items need investigation
+
+   * DONE Completed Items #done
+     These have been finished
+
+   * NOTE Important Notes #important
+     Key information to remember
+
+** Ranged Tags
+   You can apply tags to ranges of content:
+
+   |example{
+   This entire block is tagged as an example.
+   Everything here is part of the example.
+
+   - Including this list
+   - And its items
+   }|
+
+   |important{
+   ! Critical Information
+   This section contains critical information that should be highlighted.
+   Pay special attention to these details.
+   }|
+
+** Macro Definitions
+   Define reusable content:
+
+   .macro project-status
+   Status: In Development
+   Team: Engineering
+   Deadline: Q2 2025
+   .end
+
+   Now you can use it: {&project-status}
+
+** Inline Modifiers
+
+*** Verbatim Text
+    Using the = modifier for verbatim text:
+
+    =This text is displayed exactly as written, *no* /formatting/ applied=
+
+*** Variable Substitution
+    Using $ for variables:
+
+    $variable_name$ can be used for substitutions
+    $config.setting$ for nested values
+
+** Links with Descriptions
+   Different types of links:
+
+   - {https://example.com}[External link with description]
+   - {:filename:}[Link to another file]
+   - {#anchor}[Link to anchor]
+   - {* Heading Name}[Link to heading]
+   - {/ Path to file}[Absolute path link]
+   - {~ Relative path}[Relative path link]
+
+** Attached Modifiers on Blocks
+   You can attach modifiers to various blocks:
+
+   - List item #tag1 #tag2
+   - Another item %{comment: This is a hidden comment}
+   - Item with attribute {:important}
+
+** Drawing/Diagram Blocks
+   Neorg can embed diagrams:
+
+   @diagram
+   ┌─────────┐
+   │ Start   │
+   └────┬────┘
+        │
+        v
+   ┌─────────┐
+   │ Process │
+   └────┬────┘
+        │
+        v
+   ┌─────────┐
+   │ End     │
+   └─────────┘
+   @end
+
+** Summary
+   These advanced features allow you to create highly structured,
+   richly formatted documents. Combine these techniques to create
+   professional documentation, notes, and knowledge bases.

@@ -1,0 +1,183 @@
+@document.meta
+title: Neorg Basic Syntax Guide
+description: Learn the fundamental syntax of Neorg markup
+authors: Neorg Tutorial
+categories: [
+  tutorial
+  syntax
+  basics
+]
+created: 2025-01-02
+version: 1.0.0
+@end
+
+* Neorg Basic Syntax Guide
+  This file demonstrates the basic syntax elements available in Neorg.
+
+** Headings
+   Neorg uses asterisks (*) for headings. The number of asterisks determines the heading level.
+
+* Level 1 Heading
+** Level 2 Heading
+*** Level 3 Heading
+**** Level 4 Heading
+***** Level 5 Heading
+****** Level 6 Heading
+
+** Text Formatting
+   Neorg supports various text formatting options:
+
+   - *Bold text* using asterisks
+   - /Italic text/ using forward slashes
+   - _Underlined text_ using underscores
+   - -Strikethrough text- using hyphens
+   - !Spoiler text! using exclamation marks
+   - `Inline code` using backticks
+   - ^Superscript^ text using carets
+   - ,Subscript, text using commas
+   - $Math mode$ for inline math expressions
+
+** Paragraphs and Line Breaks
+   Regular paragraphs are separated by blank lines.
+
+   This is a new paragraph. You can write multiple sentences in a paragraph.
+   Text on the next line without a blank line continues the same paragraph.
+
+   To create a line break within a paragraph,
+   end the line with two spaces.
+   This creates a soft line break.
+
+** Lists
+
+*** Unordered Lists
+    - First item
+    - Second item
+    -- Nested item (use double dash)
+    --- Deeply nested item
+    -- Another nested item
+    - Third item
+
+*** Ordered Lists
+    ~ First ordered item
+    ~ Second ordered item
+    ~~ Nested ordered item
+    ~~~ Deeply nested ordered item
+    ~~ Another nested
+    ~ Third ordered item
+
+*** Mixed Lists
+    - Unordered item
+    ~ Ordered sub-item
+    ~ Another ordered sub-item
+    -- Nested unordered
+    - Back to unordered
+
+** Quotes
+   Neorg supports different types of quotes:
+
+   > This is a standard quote
+   > You can have multiple lines
+   > in a single quote block
+
+   >> This is a nested quote
+   >> It shows a conversation or deeper quotation
+
+   | This is a literal quote or definition
+   | It preserves exact formatting
+
+** Code Blocks
+   You can include code blocks with syntax highlighting:
+
+   @code python
+   def hello_world():
+     print("Hello from Neorg!")
+   return True
+   @end
+
+   @code javascript
+   const greeting = (name) => {
+   console.log(`Hello, ${name}!`);
+   };
+   greeting("Neorg User");
+   @end
+
+** Comments
+   You can add comments that won't be rendered:
+
+   % This is a single-line comment
+
+   %% This is a
+   multi-line comment
+   that spans several lines
+   %%
+
+** Horizontal Rules
+   Create horizontal rules using three or more equals signs:
+
+   ===
+
+You can also use underscores:
+
+___
+
+** Special Characters and Escaping
+   To use special characters literally, escape them with backslash:
+
+   - \* This asterisk won't create bold
+   - \/ This slash won't create italic
+   - \[ Square brackets can be escaped
+   - \{ Curly braces too
+
+** Definitions
+   : Term
+:: Definition of the term
+:: Can have multiple lines
+
+: Another Term
+:: Its definition goes here
+::: Nested definition
+:::: Even more nested
+
+** Markers and Highlights
+   You can use markers to highlight important text:
+
+   | NOTE: This is an important note
+
+   | WARNING: Be careful with this
+
+   | TODO: Something to be done later
+
+** Attributes
+   Neorg supports attributes for various elements:
+
+   This is text with attributes{color:red}
+
+   - List item{important}
+   - Another item{optional}
+
+** Math Blocks
+   For larger mathematical expressions:
+
+   @math
+   f(x) = \int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
+   @end
+
+** Tables (Extended Syntax)
+   While not shown in your examples, Neorg supports tables:
+
+   @table
+   | Header 1 | Header 2 | Header 3 |
+   |----------|----------|----------|
+   | Cell 1   | Cell 2   | Cell 3   |
+   | Cell 4   | Cell 5   | Cell 6   |
+   @end
+
+** Footnotes
+   You can add footnotes[^1] to your text.
+
+   [^1]: This is the footnote content
+
+** Summary
+   This covers the basic syntax of Neorg. These elements can be combined
+   to create rich, structured documents. Practice using these elements
+   to become proficient in Neorg markup!
